@@ -1,13 +1,16 @@
 import scala.io.Source
 
-def calculateLine(line: String): Int = {
+def parseLine(line: String): Array[Int] = {
     val numbersString: Array[String] = line.split('x')
     val numbers: Array[Int] = for s <- numbersString yield s.toInt
+    return numbers
+}
+
+def calculateLineA(numbers: Array[Int]): Int = {
     val numbersMultiplied: Array[Int] = Array(numbers(0) * numbers(1), numbers(1) * numbers(2), numbers(0) * numbers(2))
 
     var lowest: Int = Int.MaxValue 
     for num <- numbersMultiplied do {
-        println(num)
         if num < lowest then lowest = num
     }
 
@@ -16,25 +19,47 @@ def calculateLine(line: String): Int = {
     return sum
 }
 
-def solA(lines: Iterator[String]): Int = {
+def solA(lines: List[String]): Int = {
     var sum: Int = 0
     for line <- lines do {
-        sum += calculateLine(line)
+        val nums: Array[Int] = parseLine(line)
+        sum += calculateLineA(nums)
     }
 
     return sum
 }
 
-// def solB(line: String): Int = {
+def calculateLineB(numbers: Array[Int]): Int = {
+    var highest: Int = -1
+    var sum: Int = 0
 
-// }
+    for num <- numbers do {
+        sum += 2 * num
+        if num > highest then highest = num
+    }
+
+    sum -= 2 * highest
+    sum += numbers(0) * numbers(1) * numbers(2)
+    return sum
+}
+
+def solB(lines: List[String]): Int = {
+    var sum: Int = 0
+
+    for line <- lines do {
+        val nums: Array[Int] = parseLine(line)
+        sum += calculateLineB(nums)
+    }
+
+    return sum
+}
 
 @main def entry(): Unit = {
     var filename = "input.txt"
     // var filename = "test1.txt"
 
-    val lines: Iterator[String] = Source.fromFile(filename).getLines()
+    val lines: List[String] = Source.fromFile(filename).getLines().toList
 
     println("Solution A: " + solA(lines))
-    // println("Solution B: " + solB(line))
+    println("Solution B: " + solB(lines))
 }
