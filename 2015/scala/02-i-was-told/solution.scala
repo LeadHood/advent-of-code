@@ -2,8 +2,7 @@ import scala.io.Source
 
 def parseLine(line: String): Array[Int] = {
     val numbersString: Array[String] = line.split('x')
-    val numbers: Array[Int] = for s <- numbersString yield s.toInt
-    return numbers
+    for s <- numbersString yield s.toInt
 }
 
 def calculateLineA(numbers: Array[Int]): Int = {
@@ -16,7 +15,7 @@ def calculateLineA(numbers: Array[Int]): Int = {
 
     var sum = 2 * (numbersMultiplied(0) + numbersMultiplied(1) + numbersMultiplied(2)) + lowest
 
-    return sum
+    sum
 }
 
 def solA(lines: List[String]): Int = {
@@ -26,7 +25,7 @@ def solA(lines: List[String]): Int = {
         sum += calculateLineA(nums)
     }
 
-    return sum
+    sum
 }
 
 def calculateLineB(numbers: Array[Int]): Int = {
@@ -40,7 +39,7 @@ def calculateLineB(numbers: Array[Int]): Int = {
 
     sum -= 2 * highest
     sum += numbers(0) * numbers(1) * numbers(2)
-    return sum
+    sum
 }
 
 def solB(lines: List[String]): Int = {
@@ -51,7 +50,7 @@ def solB(lines: List[String]): Int = {
         sum += calculateLineB(nums)
     }
 
-    return sum
+    sum
 }
 
 @main def entry(): Unit = {
